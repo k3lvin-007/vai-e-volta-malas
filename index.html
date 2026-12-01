@@ -425,7 +425,7 @@ fieldset.card legend { padding: 0 .5rem; margin-left: -.5rem; font-family: var(-
           </div>
           <div id="pay-pix" class="pix">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4"/></svg>
-            <span>O QR Code do Pix aparece logo depois de confirmar. A reserva fica garantida por 30 minutos.</span>
+            <span>Ambiente demonstrativo: não é gerado QR Code Pix e nenhuma reserva ou cobrança é confirmada.</span>
           </div>
           <div id="pay-card" hidden style="display:grid;gap:.9rem">
             <div class="cc" aria-hidden="true"><div class="cc-chip"></div><div class="cc-num" id="cc-num">•••• •••• •••• ••••</div><div class="cc-row"><span id="cc-name">Nome no cartão</span><span id="cc-exp">MM/AA</span></div></div>
@@ -445,7 +445,7 @@ fieldset.card legend { padding: 0 .5rem; margin-left: -.5rem; font-family: var(-
         <dl class="lines" id="sum-lines"></dl>
         <div class="total"><span>Total</span><b id="sum-total">R$ 0</b></div>
         <span class="accepted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Termos aceitos</span>
-        <button class="btn primary" type="submit" form="co-form" id="co-submit">Confirmar aluguel</button>
+        <button class="btn primary" type="submit" form="co-form" id="co-submit">Concluir simulação</button>
       </aside>
     </div>
   </div>
@@ -455,10 +455,10 @@ fieldset.card legend { padding: 0 .5rem; margin-left: -.5rem; font-family: var(-
 <section class="screen" id="done" hidden aria-labelledby="done-title">
   <div class="screen-inner done-wrap">
     <svg class="okmark" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle id="ok-c" cx="42" cy="42" r="37"/><path id="ok-p" d="M25 43l12 12 23-26"/></svg>
-    <h2 class="h2" id="done-title" tabindex="-1" style="margin:0">Mala reservada</h2>
+    <h2 class="h2" id="done-title" tabindex="-1" style="margin:0">Simulação concluída</h2>
     <p id="done-msg"></p>
     <div class="ticket" id="ticket">
-      <div class="t-top"><svg class="sc-icon" id="t-ic" viewBox="0 0 40 56" aria-hidden="true"><use href="#ic"/></svg><div><small>Bilhete da mala</small><b id="t-title">Média, Verde Jade</b></div></div>
+      <div class="t-top"><svg class="sc-icon" id="t-ic" viewBox="0 0 40 56" aria-hidden="true"><use href="#ic"/></svg><div><small>Resumo da simulação</small><b id="t-title">Média, Verde Jade</b></div></div>
       <dl class="t-body">
         <div><dt>Retirada</dt><dd id="t-pick"></dd></div>
         <div><dt>Devolução</dt><dd id="t-ret"></dd></div>
@@ -936,7 +936,7 @@ fieldset.card legend { padding: 0 .5rem; margin-left: -.5rem; font-family: var(-
   function finish() {
     var c = colorOf(state.color), s = SIZES[state.size], r = calc();
     var first = $('#f-name').value.trim().split(/\s+/)[0];
-    $('#done-msg').textContent = first + ', sua mala ' + s.label.toLowerCase() + ' ' + c.name.toLowerCase() + ' vai estar esperando em ' + PLACES[$('#f-place').value] + '. Enviamos o bilhete para ' + $('#f-email').value.trim() + '.';
+    $('#done-msg').textContent = first + ', você concluiu uma simulação de aluguel da mala ' + s.label.toLowerCase() + ' ' + c.name.toLowerCase() + '. Nenhuma reserva foi enviada ou confirmada.';
     $('#t-title').textContent = s.label + ', ' + c.name;
     $('#ticket').style.setProperty('--c', c.body); $('#t-ic').style.color = '#fff';
     $('#t-pick').textContent = fmtDate($('#f-pick').value); $('#t-ret').textContent = fmtDate($('#f-ret').value);
